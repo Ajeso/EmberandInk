@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ember & Ink · Bespoke Love Letters & Poetry · Nairobi</title>
+    <meta name="description"
+        content="Handwritten love letters and custom poetry for people who feel too deeply for a text message. Based in Nairobi, Kenya.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+
+    <div id="cursor"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="loader-name">Ember <em>&</em> Ink</div>
+        <div class="loader-bar"></div>
+        <div class="loader-sub">Nairobi · Est. 2025</div>
+    </div>
+
+    <!-- ===== COMMISSION MODAL ===== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+
+            <!-- Form fields -->
+            <div class="form-fields" id="formFields">
+                <div class="modal-eyebrow">Begin Your Commission</div>
+                <h2 class="modal-title" id="modalTitle">Tell us your <em>story.</em></h2>
+                <p class="modal-sub">We will craft something that lasts forever. Fill in the details below and we will
+                    be in touch within 24 hours.</p>
+                <div class="modal-divider">
+                    <div class="modal-divider-mark"></div>
+                </div>
+
+                <form id="commissionForm" action="https://formspree.io/f/maqpvylw" method="POST">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="clientName">Your Name</label>
+                            <input class="form-input" type="text" id="clientName" name="name" placeholder="e.g. James"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="clientPhone">Phone / WhatsApp</label>
+                            <input class="form-input" type="tel" id="clientPhone" name="phone"
+                                placeholder="+254 7XX XXX XXX" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="clientEmail">Email Address</label>
+                        <input class="form-input" type="email" id="clientEmail" name="email"
+                            placeholder="your@email.com">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="serviceType">Service Required</label>
+                            <select class="form-select" id="serviceType" name="service" required>
+                                <option value="" disabled selected>Choose a service...</option>
+                                <option>A Single Flame — Handwritten Letter (KES 3,000)</option>
+                                <option>Written in Fire — Custom Poem (KES 5,000)</option>
+                                <option>The Full Heart — Complete Package (KES 12,000)</option>
+                                <option>The Grand Gesture — Live Reading (KES 15,000+)</option>
+                                <option>Write Back to Me — Pen Pal (KES 2,000/mo)</option>
+                                <option>Not sure — help me choose</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="occasion">Occasion</label>
+                            <select class="form-select" id="occasion" name="occasion">
+                                <option value="" disabled selected>Select occasion...</option>
+                                <option>Proposal</option>
+                                <option>Anniversary</option>
+                                <option>Birthday</option>
+                                <option>Apology</option>
+                                <option>Just Because</option>
+                                <option>Grief / In Memoriam</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="theirStory">Tell us about them</label>
+                        <textarea class="form-textarea" id="theirStory" name="story"
+                            placeholder="Who is this for? What do you love about them? Any memories, inside jokes, or details that only you would know..."
+                            required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="deadline">When do you need it?</label>
+                        <input class="form-input" type="date" id="deadline" name="deadline">
+                    </div>
+
+                    <div class="form-note">
+                        <span class="form-note-icon">✦</span>
+                        After submitting, you will also be connected directly via WhatsApp so we can begin immediately.
+                    </div>
+
+                    <button class="btn-submit" type="submit" id="submitBtn">
+                        <span id="submitText">Send My Request ✦</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Success state -->
+            <div class="form-success" id="formSuccess">
+                <div class="form-success-seal">
+                    <svg viewBox="0 0 70 70" fill="none">
+                        <circle cx="35" cy="35" r="30" fill="#6B1E2A" />
+                        <circle cx="35" cy="35" r="26" fill="none" stroke="rgba(249,242,227,.2)" stroke-width=".5" />
+                        <path d="M22 35 L31 44 L48 27" stroke="rgba(249,242,227,.9)" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                    </svg>
+                </div>
+                <div class="form-success-title">Your letter <em>is coming.</em></div>
+                <p class="form-success-msg">We have received your request and will reach out within 24 hours. Check your
+                    WhatsApp — we may already be there.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a class="nav-logo" href="#">Ember <em>&</em> Ink</a>
+            <ul class="nav-links">
+                <li><a href="#about">Our Story</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#process">How It Works</a></li>
+                <li><a href="#letter">Sample Letter</a></li>
+                <li><a href="#stories">Stories</a></li>
+            </ul>
+            <button class="nav-cta open-modal">Commission a Letter</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-corner-br"></div>
+        <div class="hero-corner-tl"></div>
+        <div class="particles" id="particles"></div>
+        <div class="hero-ornament-svg">
+            <svg width="120" height="28" viewBox="0 0 120 28" fill="none">
+                <line x1="0" y1="14" x2="42" y2="14" stroke="#B8892A" stroke-width=".5" />
+                <polygon points="50,14 54,9 58,14 54,19" fill="#6B1E2A" />
+                <rect x="59" y="11" width="6" height="6" fill="none" stroke="#B8892A" stroke-width=".5"
+                    transform="rotate(45 62 14)" />
+                <polygon points="62,14 66,9 70,14 66,19" fill="#6B1E2A" />
+                <line x1="78" y1="14" x2="120" y2="14" stroke="#B8892A" stroke-width=".5" />
+            </svg>
+        </div>
+        <div class="hero-eyebrow">Est. Nairobi · 2025</div>
+        <h1 class="hero-title">Ember <span class="hero-amp">&</span><em>Ink</em></h1>
+        <div class="hero-divider">
+            <div class="hero-divider-diamond"></div>
+        </div>
+        <p class="hero-sub">Bespoke love letters &amp; poetry for those who feel too deeply for a text message.</p>
+        <div class="hero-actions">
+            <button class="btn-primary open-modal">Commission a Letter</button>
+            <a class="btn-ghost" href="#services">Explore Our Work</a>
+        </div>
+        <div class="hero-scroll">Scroll<div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-strip">
+        <div class="marquee-track">
+            <span class="marquee-item">Handwritten Letters <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Custom Poetry <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Wax-Sealed Delivery <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Proposals &amp; Anniversaries <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Old-World Romance <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Live Poetry Readings <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Nairobi, Kenya <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Words That Last Forever <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Handwritten Letters <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Custom Poetry <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Wax-Sealed Delivery <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Proposals &amp; Anniversaries <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Old-World Romance <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Live Poetry Readings <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Nairobi, Kenya <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Words That Last Forever <span class="marquee-dot">◆</span></span>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" style="background:var(--parchment)">
+        <div class="about-section">
+            <div class="about-visual reveal">
+                <div class="about-card">
+                    <div class="about-seal">
+                        <svg viewBox="0 0 90 90" fill="none">
+                            <circle cx="45" cy="45" r="38" fill="#6B1E2A" />
+                            <circle cx="45" cy="45" r="34" fill="none" stroke="rgba(249,242,227,.2)"
+                                stroke-width=".5" />
+                            <circle cx="45" cy="45" r="28" fill="none" stroke="rgba(249,242,227,.12)"
+                                stroke-width=".5" />
+                            <text x="45" y="52" text-anchor="middle" font-family="Cormorant Garamond,serif"
+                                font-size="20" font-weight="300" fill="rgba(249,242,227,.9)"
+                                letter-spacing="3">E&amp;I</text>
+                            <circle cx="45" cy="7" r="2" fill="rgba(184,137,42,.6)" />
+                            <circle cx="45" cy="83" r="2" fill="rgba(184,137,42,.6)" />
+                            <circle cx="7" cy="45" r="2" fill="rgba(184,137,42,.6)" />
+                            <circle cx="83" cy="45" r="2" fill="rgba(184,137,42,.6)" />
+                        </svg>
+                    </div>
+                    <div class="about-card-quote">"I do not write to fill silence. I write because some things — the
+                        exact weight of missing you — refuse to fit inside a text message."</div>
+                    <div class="about-card-attr">— Ember &amp; Ink</div>
+                    <svg class="about-floral" width="130" height="130" viewBox="0 0 130 130" fill="none">
+                        <circle cx="65" cy="65" r="56" stroke="#6B1E2A" stroke-width=".5" />
+                        <circle cx="65" cy="65" r="38" stroke="#B8892A" stroke-width=".5" />
+                        <line x1="65" y1="9" x2="65" y2="121" stroke="#6B1E2A" stroke-width=".3" />
+                        <line x1="9" y1="65" x2="121" y2="65" stroke="#6B1E2A" stroke-width=".3" />
+                        <line x1="25" y1="25" x2="105" y2="105" stroke="#6B1E2A" stroke-width=".3" />
+                        <line x1="105" y1="25" x2="25" y2="105" stroke="#6B1E2A" stroke-width=".3" />
+                        <circle cx="65" cy="65" r="7" fill="#6B1E2A" />
+                        <circle cx="65" cy="65" r="4" fill="#B8892A" />
+                    </svg>
+                </div>
+            </div>
+            <div>
+                <div class="section-eyebrow reveal">Our Story</div>
+                <h2 class="about-heading reveal reveal-delay-1">Love deserves more than <em>a voice note.</em></h2>
+                <p class="about-body reveal reveal-delay-2">Ember &amp; Ink was born in Nairobi from a deep belief that
+                    the most profound feelings — love, longing, devotion — deserve to be written down. On real paper.
+                    With real ink. Sealed with intention.</p>
+                <p class="about-body reveal reveal-delay-2">We craft bespoke letters and poetry for people who want to
+                    be remembered. Every piece is written from scratch, rooted in your story, and delivered as a
+                    physical artifact of how you felt in this exact moment.</p>
+                <p class="about-body reveal reveal-delay-3">Nothing is templated. Nothing is rushed. Nothing sounds like
+                    anyone else — because it came entirely from you.</p>
+                <div class="about-signature reveal reveal-delay-4">Your words. Our quill.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORNAMENT -->
+    <div class="ornament-divider">
+        <div class="ornament-line"></div>
+        <svg width="130" height="24" viewBox="0 0 130 24" fill="none">
+            <line x1="0" y1="12" x2="44" y2="12" stroke="#B8892A" stroke-width=".5" />
+            <polygon points="52,12 56,7 60,12 56,17" fill="#6B1E2A" />
+            <rect x="61" y="9" width="6" height="6" fill="none" stroke="#B8892A" stroke-width=".5"
+                transform="rotate(45 64 12)" />
+            <polygon points="68,12 72,7 76,12 72,17" fill="#6B1E2A" />
+            <line x1="84" y1="12" x2="130" y2="12" stroke="#B8892A" stroke-width=".5" />
+        </svg>
+        <div class="ornament-line"></div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services" class="services-section">
+        <div class="services-inner">
+            <div class="services-header reveal">
+                <div class="section-eyebrow">What We Offer</div>
+                <h2 class="section-title">Choose your <em>gesture</em></h2>
+                <div class="section-rule center">
+                    <div class="rule-diamond"></div>
+                </div>
+            </div>
+            <div class="services-grid">
+                <div class="svc-card reveal">
+                    <div class="svc-num">01</div>
+                    <div class="svc-icon"><svg viewBox="0 0 32 32" fill="none" stroke="#B8892A" stroke-width=".75">
+                            <path d="M6 8h20v18H6z" />
+                            <line x1="10" y1="13" x2="22" y2="13" />
+                            <line x1="10" y1="17" x2="22" y2="17" />
+                            <line x1="10" y1="21" x2="18" y2="21" />
+                        </svg></div>
+                    <div class="svc-title">A Single Flame</div>
+                    <div class="svc-subtitle">The Handwritten Letter</div>
+                    <div class="svc-desc">A deeply personal letter crafted from your memories, written by hand on aged
+                        parchment, sealed in wax. One of a kind. Always.</div>
+                    <div class="svc-price">KES 3,000</div>
+                    <div class="svc-price-note">per letter · wax seal &amp; delivery included</div>
+                </div>
+                <div class="svc-card reveal reveal-delay-1">
+                    <div class="svc-num">02</div>
+                    <div class="svc-icon"><svg viewBox="0 0 32 32" fill="none" stroke="#B8892A" stroke-width=".75">
+                            <path d="M8 28L16 6L24 28" />
+                            <line x1="10.5" y1="20" x2="21.5" y2="20" />
+                        </svg></div>
+                    <div class="svc-title">Written in Fire</div>
+                    <div class="svc-subtitle">The Custom Poem</div>
+                    <div class="svc-desc">A bespoke poem for proposals, anniversaries, grief, or pure devotion —
+                        calligraphed on parchment and ribbon-tied for delivery.</div>
+                    <div class="svc-price">KES 5,000</div>
+                    <div class="svc-price-note">per poem · framing option available</div>
+                </div>
+                <div class="svc-card reveal reveal-delay-2">
+                    <div class="svc-num">03</div>
+                    <div class="svc-icon"><svg viewBox="0 0 32 32" fill="none" stroke="#B8892A" stroke-width=".75">
+                            <rect x="6" y="8" width="20" height="18" rx="1" />
+                            <path d="M6 13L16 19L26 13" />
+                        </svg></div>
+                    <div class="svc-title">The Full Heart</div>
+                    <div class="svc-subtitle">The Complete Package</div>
+                    <div class="svc-desc">Letter + poem + classic novel + dried flowers + playlist QR — gift boxed,
+                        sealed and tied with ribbon.</div>
+                    <div class="svc-price">KES 12,000</div>
+                    <div class="svc-price-note">full experience · same-day delivery</div>
+                </div>
+                <div class="svc-card svc-wide reveal">
+                    <div>
+                        <div class="svc-num" style="font-size:48px;margin-bottom:.5rem">04</div>
+                        <div class="svc-title" style="font-size:32px">The Grand Gesture</div>
+                        <div class="svc-subtitle" style="font-size:17px">Live Poetry Reading</div>
+                        <div class="svc-desc" style="max-width:580px">I arrive — at a restaurant, rooftop, or private
+                            dinner — and read an original poem aloud to your person. The room stops. They remember it
+                            forever.</div>
+                        <div class="svc-tag">Proposals · Anniversaries · Dinner Surprises</div>
+                    </div>
+                    <div style="text-align:right;flex-shrink:0">
+                        <div class="svc-price" style="font-size:42px">KES 15,000</div>
+                        <div class="svc-price-note" style="text-align:right">starting · custom quote available</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="process-section">
+        <div class="process-bg-text">love</div>
+        <div class="process-inner">
+            <div class="process-header reveal">
+                <div class="section-eyebrow">How It Works</div>
+                <h2 class="section-title">From your heart <em>to their hands</em></h2>
+                <div class="section-rule">
+                    <div class="rule-diamond"></div>
+                </div>
+            </div>
+            <div class="process-steps">
+                <div class="process-spine"></div>
+                <div class="process-step reveal">
+                    <div class="step-circle"><span class="step-roman">I</span></div>
+                    <div class="step-body">
+                        <div class="step-title">You fill our love questionnaire</div>
+                        <div class="step-desc">Tell us who they are. Their laugh. The moment you knew. The things only
+                            you would notice. The more you give us, the more alive the letter becomes.</div>
+                    </div>
+                </div>
+                <div class="process-step reveal reveal-delay-1">
+                    <div class="step-circle"><span class="step-roman">II</span></div>
+                    <div class="step-body">
+                        <div class="step-title">We write it by hand</div>
+                        <div class="step-desc">Every word is chosen with intention. Nothing is templated, nothing is
+                            rushed. Your letter is written once and never again — it belongs only to you.</div>
+                    </div>
+                </div>
+                <div class="process-step reveal reveal-delay-2">
+                    <div class="step-circle"><span class="step-roman">III</span></div>
+                    <div class="step-body">
+                        <div class="step-title">We seal it with wax</div>
+                        <div class="step-desc">The Ember &amp; Ink seal — pressed in deep burgundy wax — closes the
+                            letter. Folded, sealed, placed in a kraft envelope tied with ribbon.</div>
+                    </div>
+                </div>
+                <div class="process-step reveal reveal-delay-3">
+                    <div class="step-circle"><span class="step-roman">IV</span></div>
+                    <div class="step-body">
+                        <div class="step-title">Delivered to their door</div>
+                        <div class="step-desc">Same-day or scheduled delivery across Nairobi. You can be present for the
+                            moment — or let the letter arrive on its own, like a visitor from another era.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORNAMENT DARK -->
+    <div class="ornament-divider" style="background:var(--nightfall);padding:1rem 3rem">
+        <div class="ornament-line" style="background:rgba(184,137,42,.12)"></div>
+        <svg width="60" height="24" viewBox="0 0 60 24" fill="none">
+            <circle cx="30" cy="12" r="9" stroke="#6B1E2A" stroke-width=".5" />
+            <circle cx="30" cy="12" r="5" fill="#6B1E2A" />
+            <line x1="0" y1="12" x2="18" y2="12" stroke="#B8892A" stroke-width=".5" />
+            <line x1="42" y1="12" x2="60" y2="12" stroke="#B8892A" stroke-width=".5" />
+        </svg>
+        <div class="ornament-line" style="background:rgba(184,137,42,.12)"></div>
+    </div>
+
+    <!-- SAMPLE LETTER -->
+    <section id="letter" class="letter-section">
+        <div class="letter-inner">
+            <div class="section-eyebrow reveal" style="color:var(--gilded)">A Taste of Our Work</div>
+            <h2 class="section-title reveal" style="color:var(--parchment);margin-bottom:.75rem">A letter we wrote</h2>
+            <p class="letter-desc reveal">(Names changed to protect the lovestruck.)</p>
+            <div class="letter-card reveal">
+                <div class="letter-corner-tl"></div>
+                <div class="letter-corner-br"></div>
+                <div class="letter-card-top">
+                    <div class="letter-date">Nairobi · A Thursday in November</div>
+                    <div class="letter-to">My dearest Amara,</div>
+                </div>
+                <div class="letter-body">
+                    <p>I have been trying to write this letter for three weeks. I kept starting and stopping — not
+                        because I had nothing to say, but because everything I wrote felt too small for what I actually
+                        mean.</p>
+                    <p>So let me try this: you are the first person I have ever met who makes silence feel like a
+                        conversation. The way you sit in a room changes the room. I don't know how you do it. I don't
+                        think you know either.</p>
+                    <p>I am not a man who believes in perfect timing. But I do believe in you — sitting across from me
+                        at that table in November, laughing at something I'd already forgotten, and me thinking:
+                        <em>this is what I have been waiting to recognize.</em>
+                    </p>
+                    <p>I will not rush you. I will not be anything other than exactly what I am. But I wanted you to
+                        know, in writing, with ink on real paper, that I am paying attention. To all of it. To you.</p>
+                </div>
+                <div class="letter-sig">Yours, with patience and fire,<br>David</div>
+                <div class="letter-wax">
+                    <svg viewBox="0 0 56 56" fill="none">
+                        <circle cx="28" cy="28" r="24" fill="#6B1E2A" />
+                        <circle cx="28" cy="28" r="21" fill="none" stroke="rgba(249,242,227,.2)" stroke-width=".5" />
+                        <text x="28" y="33" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="13"
+                            fill="rgba(249,242,227,.9)" letter-spacing="1">E&amp;I</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="stories" class="testimonials-section">
+        <div class="testimonials-inner">
+            <div class="testimonials-header reveal">
+                <div class="section-eyebrow">What People Say</div>
+                <h2 class="section-title">Letters that <em>changed things</em></h2>
+                <div class="section-rule center">
+                    <div class="rule-diamond"></div>
+                </div>
+            </div>
+            <div class="test-grid">
+                <div class="test-card reveal">
+                    <div class="test-stars">★★★★★</div>
+                    <div class="test-text">"She cried before she finished the first line. I have never seen her react to
+                        anything like that. This letter did what three years of trying couldn't."</div>
+                    <div class="test-author">David M.</div>
+                    <div class="test-role">Kilimani · Anniversary letter</div>
+                    <div class="test-card-accent"></div>
+                </div>
+                <div class="test-card reveal reveal-delay-1">
+                    <div class="test-stars">★★★★★</div>
+                    <div class="test-text">"I didn't know how to propose. I just knew I wanted it to feel like something
+                        from another era. The poem they wrote — I will never forget her face."</div>
+                    <div class="test-author">James K.</div>
+                    <div class="test-role">Westlands · Proposal poem</div>
+                    <div class="test-card-accent"></div>
+                </div>
+                <div class="test-card reveal reveal-delay-2">
+                    <div class="test-stars">★★★★★</div>
+                    <div class="test-text">"I ordered the Full Heart package for my mother's birthday. She said it was
+                        the most beautiful thing anyone had ever given her. It now sits framed on her dresser."</div>
+                    <div class="test-author">Amina R.</div>
+                    <div class="test-role">Karen · Full Heart package</div>
+                    <div class="test-card-accent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="commission" class="cta-section">
+        <div class="cta-inner">
+            <div class="cta-pre">Begin Here</div>
+            <h2 class="cta-title">Write it<br>down.</h2>
+            <div class="cta-divider">
+                <div class="cta-divider-mark"></div>
+            </div>
+            <p class="cta-body">Some feelings are too important to leave unsaid. Let us find the words you haven't found
+                yet — and make sure they are never forgotten.</p>
+            <button class="btn-light open-modal">Commission Your Letter</button>
+            <div class="cta-note">Turnaround: 48–72 hours · Nairobi delivery included · WhatsApp available</div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div>
+                    <div class="footer-brand-name">Ember <em>&</em> Ink</div>
+                    <div class="footer-brand-tag">"Letters written in fire. Words that last forever."</div>
+                    <div class="footer-social">
+                        <a class="social-link" href="#">IG</a>
+                        <a class="social-link" href="#">TK</a>
+                        <a class="social-link" href="#">WA</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li>Handwritten Letters</li>
+                        <li>Custom Poetry</li>
+                        <li>The Full Heart</li>
+                        <li>Live Readings</li>
+                        <li>Write Back to Me</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Occasions</h4>
+                    <ul>
+                        <li>Proposals</li>
+                        <li>Anniversaries</li>
+                        <li>Apologies</li>
+                        <li>Birthdays</li>
+                        <li>Just Because</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>@ember.and.ink</li>
+                        <li>WhatsApp Business</li>
+                        <li>hello@emberandinke.co.ke</li>
+                        <li>Nairobi, Kenya</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-copy">© 2025 Ember &amp; Ink · All rights reserved</div>
+                <div class="footer-motto">"Write like you mean it. Seal it like you'll wait."</div>
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+<script defer src="script.js"></script>
+
+</html>
